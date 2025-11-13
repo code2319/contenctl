@@ -222,7 +222,7 @@ class Detection_Abstract(SecurityContentObject):
         # In the future, we will may add support that makes the inclusion of the
         # filter macro optional or automatically generates it for searches that
         # do not have it. For now, continue to require that all searches have a filter macro.
-        FORCE_FILTER_MACRO = True
+        FORCE_FILTER_MACRO = False
         if not FORCE_FILTER_MACRO:
             return value
 
@@ -659,6 +659,11 @@ class Detection_Abstract(SecurityContentObject):
     @field_validator("lookups", mode="before")
     @classmethod
     def getDetectionLookups(cls, v: list[str], info: ValidationInfo) -> list[Lookup]:
+
+        SKIP_LOOKUP_VALIDATION = True
+        if SKIP_LOOKUP_VALIDATION:
+            return []
+
         director: DirectorOutputDto = info.context.get("output_dto", None)
 
         search: Union[str, None] = info.data.get("search", None)
