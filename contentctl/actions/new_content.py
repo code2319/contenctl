@@ -84,7 +84,8 @@ class NewContent:
             "type": answers["detection_type"],
             "description": f"{NewContent.UPDATE_PREFIX} by providing a description of your search",
             "data_source": data_source_field,
-            "search": f"{answers['detection_search']} | `{file_name}_filter`",
+            # "search": f"{answers['detection_search']} | `{file_name}_filter`",
+            "search": f"{answers['detection_search']}",
             "how_to_implement": f"{NewContent.UPDATE_PREFIX} how to implement your search",
             "known_false_positives": f"{NewContent.UPDATE_PREFIX} known false positives for your search",
             "references": [
