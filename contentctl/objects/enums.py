@@ -357,6 +357,7 @@ class AssetType(StrEnum):
     IDENTITY = "Identity"
     INFRASTRUCTURE = "Infrastructure"
     INSTANCE = "Instance"
+    JFROG_ARTIFACTORY = "JFrog Artifactory"
     KUBERNETES = "Kubernetes"
     NETWORK = "Network"
     # OFFICE_365 = "Office 365"
