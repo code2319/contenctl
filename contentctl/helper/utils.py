@@ -70,6 +70,9 @@ class Utils:
             if filePath.suffix in allowedFileExtensions:
                 # Yes these are allowed
                 allowedFiles.append(filePath)
+            elif filePath.name == ".gitkeep":
+                # Gitkeep files are allowed
+                allowedFiles.append(filePath)
             else:
                 # No these have not been allowed
                 erroneousFiles.append(filePath)
